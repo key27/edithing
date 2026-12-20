@@ -1,41 +1,27 @@
 # edithing by RNF 🚀📝
 
-> A high-performance, lightweight Notepad++ style text editor built with **Flutter** and **Rust FFI**.
+> A high-performance, ultra-lightweight Notepad++ style text editor built with **Flutter** and **Rust FFI**.
 
 ---
 
-## 📖 Penjelasan 5W1H (What, Who, Where, When, Why, How)
+### 1. **Ideas**
+**edithing** lahir dari gagasan untuk menciptakan *text editor* desktop yang bersih, responsif, dan sangat efisien dalam penggunaan memori. Menggabungkan antarmuka estetis bergaya *macOS Sequoia / Liquid Glass* dengan performa tinggi dari bahasa **Rust**, aplikasi ini dirancang untuk menghadirkan fitur-fitur esensial tingkat lanjut—seperti manajemen *multi-tab*, deteksi *encoding* otomatis, dan **Code Analyzer, Typo Tracker, & Syntax Corrector** lokal—tanpa membebani RAM komputer Anda.
 
-### 1. **What (Apa itu edithing?)**
-**edithing** adalah aplikasi *text editor* modern desktop yang menggabungkan antarmuka estetis bergaya macOS Sequoia / Notepad++ dengan performa tinggi dari backend bahasa **Rust**. Aplikasi ini mendukung manajemen *multi-tab*, deteksi *encoding* otomatis (UTF-8, UTF-16 LE/BE, ANSI), penomoran baris (*line numbers gutter*), serta fitur cerdas **Code Analyzer, Typo Tracker, & Syntax Corrector** lokal.
+### 2. **Compatibility**
+Saat ini, **edithing** dioptimalkan secara khusus untuk sistem operasi **Desktop Windows** (Windows 10/11) dengan performa *native* penuh. Integrasi langsung antara *Flutter Windows Engine* dan *Rust FFI shared library (`.dll`)* memastikan waktu muat yang instan dan penggunaan sumber daya yang jauh lebih hemat dibandingkan editor berbasis web/Electron.
 
-### 2. **Who (Untuk siapa aplikasi ini dibuat?)**
-Aplikasi ini dirancang untuk:
-* **Developer & Programmer**: Yang membutuhkan editor cepat untuk skrip kecil, file konfigurasi, log, atau kode (Rust, Python, JavaScript, Dart, dll.) dengan analisis sintaks instan.
-* **Penulis & Pengguna Umum**: Yang memerlukan pencatatan teks harian yang bersih, bebas gangguan, mendukung banyak *tab*, dan bebas dari beban memori yang berlebihan.
-
-### 3. **Where (Di mana aplikasi ini berjalan?)**
-Saat ini, **edithing** dioptimalkan untuk sistem operasi **Desktop Windows** dengan performa *native* berkat integrasi *Flutter Windows Engine* dan *Rust FFI shared library (`.dll`)*.
-
-### 4. **When (Kapan aplikasi ini dikembangkan?)**
-Dikembangkan menggunakan *stack* teknologi modern terkini:
-* **Flutter 3.x** (UI Framework & Material 3 / Liquid Glass design)
-* **Rust 2021 Edition** (Backend processing & FFI core)
-* **Flutter Rust Bridge v2** (Penghubung komunikasi Dart-Rust berkecepatan tinggi)
-
-### 5. **Why (Mengapa edithing diciptakan?)**
-* **Efisiensi Memori & Performa**: Banyak aplikasi editor modern berbasis Electron menghabiskan ratusan megabita RAM. edithing dirancang dengan Rust FFI dan optimasi *release profile* (`opt-level = "z"`, `lto = true`) untuk mencapai efisiensi sumber daya maksimal.
-* **Privasi & Keamanan Lokal**: Seluruh analisis teks, deteksi *typo*, dan pemeriksaan sintaks berjalan **100% secara *on-device*** tanpa mengirim data apa pun ke server eksternal.
-
-### 6. **How (Bagaimana cara kerja & arsitekturnya?)**
-* **Frontend (Flutter)**: Mengelola state *multi-tab*, *controller* teks bersinkronisasi, dan antarmuka *Liquid Glass* yang responsif.
-* **Backend (Rust FFI)**: Menangani I/O file berukuran besar serta menjalankan mesin pemindai diagnostik (*Typo Tracker* & *Syntax Checker*) berbasis *regex & rule heuristic* yang sangat hemat memori (< 1 MB tambahan RAM).
+### 3. **Kitchen** (Tech Stack & Architecture)
+Di balik layar, dapur pacu **edithing** ditenagai oleh kombinasi teknologi modern terbaik:
+* **Frontend (Flutter 3.x)**: Menyediakan antarmuka pengguna yang mulus, responsif, mendukung *Dark/Light mode*, serta manajemen state multi-tab yang dinamis.
+* **Backend (Rust 2021 Edition)**: Menangani pemrosesan file berukuran besar secara aman dan cepat, serta menjalankan mesin pemindai diagnostik (*Typo & Syntax Checker*) berbasis *rule heuristic* yang mengonsumsi kurang dari 1 MB RAM tambahan.
+* **Bridge (Flutter Rust Bridge v2)**: Menghubungkan komunikasi asinkron dan sinkron antara Dart dan Rust secara efisien.
+* **Optimization**: Dikonfigurasi dengan profil kompilasi *Release* (`opt-level = "z"`, `lto = true`, `strip = true`) untuk memaksimalkan kecepatan dan meminimalkan ukuran biner.
 
 ---
 
 ## ✨ Fitur Utama
 - 📑 **Multi-Tab Editing**: Buka, susun ulang (*reorder*), dan tutup banyak dokumen sekaligus dengan *middle-click*.
-- 🔍 **Code Analyzer & Typo Tracker**: Deteksi otomatis kesalahan ketik (*teh* $\rightarrow$ *the*, *recieve* $\rightarrow$ *receive*), kurung tidak seimbang, dan peringatan sintaks.
+- 🔍 **Code Analyzer & Typo Tracker**: Deteksi otomatis kesalahan ketik (*teh* $\rightarrow$ *the*, *recieve* $\rightarrow$ *receive*), kurung tidak seimbang, dan peringatan sintaks secara *real-time*.
 - 🔤 **Multi-Encoding Support**: UTF-8 (dengan/tanpa BOM), UTF-16 LE/BE, dan ANSI (Windows-1252).
 - 🎨 **Dark & Light Mode**: Desain transparan bergaya *Liquid Glass* yang elegan.
 - ⌨️ **Keyboard Shortcuts**: Pintasan standar (`Ctrl+T` tab baru, `Ctrl+O` buka file, `Ctrl+S` simpan, dll.).
